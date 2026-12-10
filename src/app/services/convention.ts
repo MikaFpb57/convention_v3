@@ -7,6 +7,7 @@ import { Observable } from 'rxjs';
 import { ConventionApiResponse, ConventionDetail, ContactsApiResponse, DocumentsApiResponse } from '../models/convention.model';
 
 import { API_CONFIG } from '../config/api.config';
+import { ConventionData } from '../models/convention.interface';
 
 
 
@@ -415,9 +416,13 @@ export class ConventionService {
 
 
   verifyEmailSignatureOtp(payload: SignatureVerifyPayload): Observable<SignatureVerifyResponse> {
-
     return this.http.post<SignatureVerifyResponse>(`${this.API_URL}/signature/verify`, payload);
+  }
 
+  generateConventionPdfPreview(siret: string, conventionData: ConventionData): Observable<Blob> {
+    return this.http.post(`${this.API_URL}/preview-pdf`, { siret, conventionData }, {
+      responseType: 'blob'
+    });
   }
 
   generateAndSendConventionPdf(payload: GeneratePdfPayload): Observable<GeneratePdfResponse> {
